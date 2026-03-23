@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Resources | Emergency Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --emergency-red: #d90429;
+            --dark-blue: #001d3d;
+            --safe-green: #2b9348;
+            --light-bg: #f8f9fa;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        /* Top Urgent Bar */
+        .emergency-bar {
+            background-color: var(--emergency-red);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Search Section */
+        .search-box {
+            margin-top: -30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Resource Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s;
+            border-top: 5px solid var(--dark-blue);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content i {
+            font-size: 2rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        .resource-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--dark-blue);
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--emergency-red);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Contact Table */
+        .contact-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-table th {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .contact-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .call-btn {
+            background: var(--safe-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            background: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+    </style>
+    <button onclick="window.location.href='hp2.html'">BACK</button>
+</head>
+<body>
+
+    <div class="emergency-bar">
+        <i class="fas fa-exclamation-triangle"></i> Global Alert Status: Monitoring Active - Himachal Pradesh Zone
+    </div>
+
+    <header>
+        <h1>Disaster Management Resource Hub</h1>
+        <p>Preparedness, Mitigation, and Emergency Response Protocols</p>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" placeholder="Search for safety guides (e.g., Earthquake, Flood, First Aid)...">
+            <button style="background: var(--dark-blue); color:white; border:none; padding: 0 25px; border-radius:4px; cursor:pointer;">Search</button>
+        </div>
+
+        <div class="resource-grid">
+            <div class="resource-card" style="border-top-color: #f4a261;">
+                <div class="card-content">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>Family Survival Guide</h3>
+                    <p>Complete checklist for 72-hour emergency kits, evacuation routes, and communication plans.</p>
+                    <a href="#" class="btn-link">Download PDF <i class="fas fa-download"></i></a>
+                </div>
+            </div>
+
+            <div class="resource-card" style="border-top-color: var(--emergency-red);">
+                <div class="card-content">
+                    <i class="fas fa-hospital-user"></i>
+                    <h3>First Aid Protocols</h3>
+                    <p>Real-time instructions for handling trauma, respiratory distress, and chemical exposure.</p>
+                    <a href="#" class="btn-link">View Protocols <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+
+            <div class="resource-card" style="border-top-color: var(--safe-green);">
+                <div class="card-content">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Shelter Locator</h3>
+                    <p>Access live maps of active emergency shelters and relief camps in Mandi and Sarkaghat.</p>
+                    <a href="#" class="btn-link">Find Nearest <i class="fas fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 50px; border-left: 5px solid var(--emergency-red); padding-left: 15px;">Emergency Contacts (India/HP)</h2>
+        <table class="contact-table">
+            <thead>
+                <tr>
+                    <th>Agency / Service</th>
+                    <th>Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>National Emergency Number</td>
+                    <td><strong>112</strong></td>
+                    <td><a href="tel:112" class="call-btn">Call Now</a></td>
+                </tr>
+                <tr>
+                    <td>Disaster Management (NDRF)</td>
+                    <td><strong>011-24363260</strong></td>
+                    <td><a href="tel:01124363260" class="call-btn">Call Now</a></td>
+                </tr>
+                <tr>
+                    <td>HP State Disaster Management Authority</td>
+                    <td><strong>1070</strong></td>
+                    <td><a href="tel:1070" class="call-btn">Call Now</a></td>
+                </tr>
+                <tr>
+                    <td>Sarkaghat Police Station</td>
+                    <td><strong>01905-230024</strong></td>
+                    <td><a href="tel:01905230024" class="call-btn">Call Now</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sarauri Command Center. Verified Resource Database.</p>
+        <p><small>Always follow directions from local authorities during an active crisis.</small></p>
+    </footer>
+
+</body>
+</html>

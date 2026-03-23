@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Disaster Management</title>
+  <style>
+    /* Professional Global Styles */
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; 
+      background-color: #0f172a; 
+      color: #f8fafc; 
+      line-height: 1.6;
+    }
+
+    header { 
+      background: #1e293b; 
+      border-bottom: 2px solid #334155;
+      padding: 20px; 
+      text-align: center; 
+    }
+
+    nav a { 
+      color: #38bdf8; 
+      margin: 0 15px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      font-size: 18px;
+    }
+
+    nav a:hover { color: #7dd3fc; }
+
+    section { padding: 40px; max-width: 1000px; margin: auto; }
+
+    /* Modern Dashboard Grid */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .stat-card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      border-left: 5px solid #38bdf8;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-5px); }
+
+    .stat-card h3 { margin-top: 0; color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    .status-value { font-size: 24px; font-weight: bold; margin: 10px 0; }
+
+    /* Dynamic Status Colors */
+    .safe { color: #22c55e; }
+    .alert { color: #ef4444; animation: pulse 1.5s infinite; }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    h1, h2, h3, h4, h5 { color: #f1f5f9; }
+    img { border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+  </style>
+   <div class="button-container">
+        <button onclick="window.location.href='hp3.html'">NEXT</button>
+   </div>
+</head>
+<body>
+
+<header>
+  <h2>Disaster Management Portal</h2>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    
+    <a href="reources.html">Resources</a>
+  </nav>
+</header>
+
+<section>
+  <h1>🌍 Live Monitoring Command Center</h1>
+  
+  <div class="dashboard-container">
+    <div class="stat-card">
+      <h3>Seismic Activity</h3>
+      <div id="quake" class="safe">Monitoring...</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Hydrological Level</h3>
+      <div id="flood" class="safe">Monitoring...</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Thermal Detection</h3>
+      <div id="fire" class="safe">Monitoring...</div>
+    </div>
+  </div>
+
+  <script>
+    function updateDisaster(){
+      // Generate random triggers
+      let q = Math.random();
+      let f = Math.random();
+      let fi = Math.random();
+
+      // Earthquake Logic
+      const quakeEl = document.getElementById("quake");
+      quakeEl.innerHTML = q > 0.8 ? "⚠️ SEISMIC EVENT DETECTED" : "✓ System Stable";
+      quakeEl.className = q > 0.8 ? "status-value alert" : "status-value safe";
+
+      // Flood Logic
+      const floodEl = document.getElementById("flood");
+      floodEl.innerHTML = f > 0.8 ? "⚠️ CRITICAL WATER LEVEL" : "✓ Levels Normal";
+      floodEl.className = f > 0.8 ? "status-value alert" : "status-value safe";
+
+      // Fire Logic
+      const fireEl = document.getElementById("fire");
+      fireEl.innerHTML = fi > 0.8 ? "🔥 FIRE SENSOR TRIGGERED" : "✓ No Heat Anomalies";
+      fireEl.className = fi > 0.8 ? "status-value alert" : "status-value safe";
+    }
+
+    // Initial call and set interval
+    updateDisaster();
+    setInterval(updateDisaster, 3000);
+  </script>
+
+  <hr style="border: 0; border-top: 1px solid #334155; margin: 50px 0;">
+
+  <h3>What is Disaster Management</h3>
+  <p>Disaster management is the continuous, integrated process of planning, organizing, coordinating, and implementing measures to prevent, mitigate, prepare for, respond to, and recover from natural or human-made disasters.</p>
+
+  <img src="12.jpeg" style="display:block; margin: 20px auto; width:80%;" alt="Disaster Overview"> 
+
+  <h4>Phases of Disaster Management</h4>
+  <ul>
+    <li><b>Mitigation:</b> Reducing the risks of disasters.</li>
+    <li><b>Preparedness:</b> Planning and training for response.</li>
+    <li><b>Response:</b> Immediate actions during a disaster.</li>
+    <li><b>Recovery:</b> Rebuilding and restoring normalcy.</li>
+  </ul>
+
+  <img src="phd.jpeg" style="display:block; margin: 20px auto; width:30%;" alt="Cycle Diagram">
+
+  <h5>Objectives of Disaster Management</h5>
+  <ol>
+    <li>Reduce loss of life and property.</li>
+    <li>Ensure quick emergency response.</li>
+    <li>Promote community awareness and education.</li>
+    <li>Rehabilitate affected areas.</li>
+  </ol>
+
+  <h6>How to Monitor Disasters</h6>
+  <p>Modern setups use control dashboards and sensors for monitoring:</p>
+  <ul>
+    <li><b>Sensors:</b> Check temperature, pH levels, and pressure.</li>
+    <li><b>Control Unit:</b> Real-time data visualization via HMI.</li>
+    <li><b>Indicators:</b> Visual cues for system status.</li>
+  </ul>
+
+  <img src="m.jpeg" style="display:block; margin: 20px auto; width:80%;" alt="Monitoring System"> 
+
+  <div style="text-align: center; margin-top: 40px;">
+    <a href="hp3.html" style="background: #38bdf8; color: #0f172a; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-weight: bold;">Proceed to Next Page</a>
+  </div>
+</section>
+
+</body>
+</html>
+

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Intel | Management & Logistics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #d90429;
+            --secondary: #2b2d42;
+            --text-light: #edf2f4;
+            --border: #8d99ae;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: #f4f7f6;
+            color: var(--secondary);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background: var(--primary);
+            height: 100vh;
+            position: fixed;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 { font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid #333; padding-bottom: 10px; }
+        
+        .nav-links { list-style: none; padding: 0; }
+        .nav-links li { padding: 15px 0; border-bottom: 1px solid #333; }
+        .nav-links a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); padding-left: 10px; }
+
+        /* Main Content */
+        .content {
+            margin-left: 300px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80');
+            background-size: cover;
+            color: white;
+            padding: 60px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .disaster-type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+        }
+
+        /* Management Cycle Styling */
+        .cycle-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .cycle-step {
+            flex: 1;
+            padding: 15px;
+            background: var(--secondary);
+            color: white;
+            margin: 5px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+
+        h2 { color: var(--primary); border-left: 4px solid var(--accent); padding-left: 15px; margin-top: 40px; }
+        p { line-height: 1.6; color: #444; }
+
+        .tag {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<button onclick="window.location.href='PJ.html'">Back</button>
+<body>
+
+    <div class="sidebar">
+        <h2>RESOURCE NAV</h2>
+        <ul class="nav-links">
+            <li><a href="#what-is"><i class="fas fa-info-circle"></i> Definition</a></li>
+            <li><a href="#types"><i class="fas fa-list-ul"></i> Disaster Categories</a></li>
+            <li><a href="#cycle"><i class="fas fa-sync"></i> Management Cycle</a></li>
+            <li><a href="#logistics"><i class="fas fa-truck-loading"></i> Logistics & Relief</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <section class="hero-section">
+            <h1>Disaster & Emergency Management</h1>
+            <p>A comprehensive study of systemic disruptions and the frameworks used to mitigate human, economic, and environmental loss.</p>
+        </section>
+
+        <section id="what-is">
+            <h2>The Nature of Disaster</h2>
+            <p>In real-world terms, a <strong>Disaster</strong> is defined by the UN as a serious disruption occurring over a relatively short period of time. The critical factor is that the <em>capacity of the affected community</em> to cope is exceeded. It is a product of <strong>Hazard + Vulnerability</strong>.</p>
+        </section>
+
+        <section id="types">
+            <h2>Primary Classifications</h2>
+            <div class="disaster-type-grid">
+                <div class="info-card">
+                    <span class="tag">Natural</span>
+                    <h3>Geological & Hydro</h3>
+                    <p>Events triggered by Earth's natural processes. In Himachal Pradesh (Sarauri/Mandi), this primarily includes <strong>landslides, flash floods, and seismic shifts</strong> (Earthquakes).</p>
+                </div>
+                <div class="info-card" style="border-left-color: #57cc99;">
+                    <span class="tag">Biological</span>
+                    <h3>Pathogenic Outbreaks</h3>
+                    <p>Widespread illness caused by viruses or toxins. Requires <strong>Epidemiological Surveillance</strong> and rapid quarantine protocols.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cycle">
+            <h2>The Management Cycle <small>(The 4 Pillars)</small></h2>
+            <p>Effective management isn't just reacting to a crisis; it is a continuous loop of four stages:</p>
+            
+            
+
+            <div class="cycle-container">
+                <div class="cycle-step">
+                    <strong>1. MITIGATION</strong><br>
+                    Preventing future risks (e.g., building retaining walls).
+                </div>
+                <div class="cycle-step">
+                    <strong>2. PREPAREDNESS</strong><br>
+                    Planning and training (e.g., Mock drills).
+                </div>
+                <div class="cycle-step">
+                    <strong>3. RESPONSE</strong><br>
+                    Immediate life-saving actions (NDRF Deployment).
+                </div>
+                <div class="cycle-step">
+                    <strong>4. RECOVERY</strong><br>
+                    Rebuilding infrastructure and psychological healing.
+                </div>
+            </div>
+        </section>
+
+        <section id="logistics">
+            <h2>Real-World Management Logistics</h2>
+            <p>During an active disaster, the following resources are mobilized immediately:</p>
+            <ul>
+                <li><strong>Incident Command System (ICS):</strong> A standardized hierarchy for managing emergencies.</li>
+                <li><strong>GIS Mapping:</strong> Using satellites to track water levels or fire spread in real-time.</li>
+                <li><strong>Supply Chain Management:</strong> Moving food, medicine, and water into "Dark Zones" (areas with no power or roads).</li>
+            </ul>
+        </section>
+
+        <footer style="margin-top: 60px; border-top: 1px solid #ddd; padding-top: 20px; color: #888;">
+            <p><small>&copy; 2026 Sarauri Command & Research Division. Data verified by international safety standards.</small><button onclick="window.location.href='PJ.html'">Back</button></p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Management | Professional Command Center</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-blue: #0f172a;
+            --emergency-red: #e11d48;
+            --accent-blue: #3b82f6;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            display: flex;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 260px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav h2 { 
+            font-size: 1.1rem; 
+            margin-bottom: 25px; 
+            border-left: 4px solid var(--emergency-red); 
+            padding-left: 10px; 
+            letter-spacing: 1px;
+        }
+
+        .nav-group { margin-bottom: 20px; }
+        .group-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; margin-bottom: 10px; padding-left: 15px; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .nav-item i { margin-right: 12px; width: 18px; height: 18px; }
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+        .nav-item.active { background: var(--accent-blue); color: white; }
+
+        /* Main Content */
+        main { flex-grow: 1; padding: 30px 50px; overflow-y: auto; }
+
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 30px; 
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header h2 { margin: 0; color: var(--primary-blue); font-size: 1.5rem; }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f1f5f9; text-align: left; padding: 15px 20px; color: #475569; font-size: 0.8rem; text-transform: uppercase; }
+        td { padding: 18px 20px; border-bottom: 1px solid #f1f5f9; }
+        
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #f8fafc; }
+
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+        #clock { font-weight: bold; color: var(--accent-blue); }
+
+        @media (max-width: 1000px) {
+            body { flex-direction: column; }
+            nav { width: 100%; border-bottom: 2px solid #334155; }
+            main { padding: 20px; }
+        }
+    </style>
+    <button onclick="window.location.href='PJ.html'">Back</button>
+</head>
+<body>
+
+<nav id="sidebar">
+    <h2>RESCUE COMMAND</h2>
+    
+    <div class="nav-group">
+        <div class="group-label">Core Response</div>
+        <div class="nav-item active" onclick="updateView('general')"><i data-lucide="shield-check"></i> Safety Tips</div>
+        <div class="nav-item" onclick="updateView('helpline')"><i data-lucide="phone-forwarded"></i> Helplines</div>
+        <div class="nav-item" onclick="updateView('apps')"><i data-lucide="smartphone"></i> Official Apps</div>
+    </div>
+
+    <div class="nav-group">
+        <div class="group-label">Communication</div>
+        <div class="nav-item" onclick="updateView('sms')"><i data-lucide="message-square"></i> SMS Services</div>
+        <div class="nav-item" onclick="updateView('radio')"><i data-lucide="radio"></i> Radio Updates</div>
+    </div>
+
+    <div class="nav-group">
+        <div class="group-label">Logistics & Kits</div>
+        <div class="nav-item" onclick="updateView('kit')"><i data-lucide="package"></i> Emergency Kit</div>
+        <div class="nav-item" onclick="updateView('firstaid')"><i data-lucide="heart-pulse"></i> First Aid</div>
+        <div class="nav-item" onclick="updateView('digital')"><i data-lucide="cloud-lightning"></i> Digital Cloud</div>
+        <div class="nav-item" onclick="updateView('cash')"><i data-lucide="banknote"></i> Cash Management</div>
+    </div>
+</nav>
+
+<main>
+    <div class="header">
+        <h2 id="viewTitle">Safety Tips</h2>
+        <div style="text-align: right;">
+            <div style="font-size: 0.75rem; color: #94a3b8;">NETWORK STATUS: <span style="color: #22c55e;">ONLINE</span></div>
+            <div id="clock">00:00:00</div>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+</main>
+
+<script>
+    const dataStore = {
+        general: {
+            title: "Disaster Preparedness Tips",
+            headers: ["Disaster", "Primary Action", "Urgency"],
+            rows: [
+                ["Earthquake", "Drop, Cover, Hold On. Stay clear of glass.", "Critical"],
+                ["Flood", "Seek elevation. Do not walk/drive through water.", "High"],
+                ["Fire", "Stay low, cover nose, follow evacuation route.", "Critical"],
+                ["Tsunami", "Move 2 miles inland or 100ft above sea level.", "Critical"]
+            ]
+        },
+        helpline: {
+            title: "Emergency Helplines",
+            headers: ["Agency", "Contact", "Availability"],
+            rows: [
+                ["Police/General", "911 / 112", "24/7 Active"],
+                ["Fire Dept", "998", "24/7 Active"],
+                ["Medical Emergencies", "102 / 108", "24/7 Active"],
+                ["Disaster Mgmt Support", "1070", "24/7 Active"]
+            ]
+        },
+        apps: {
+            title: "Verified Official Apps",
+            headers: ["Application", "Core Utility", "Platform"],
+            rows: [
+                ["FEMA Mobile", "Alerts & Disaster recovery resources", "Google/iOS"],
+                ["Red Cross First Aid", "Step-by-step emergency medical info", "Google/iOS"],
+                ["Zello PTT", "Walkie-talkie mode for rescue teams", "Google/iOS"],
+                ["AccuWeather", "Real-time severe weather tracking", "Web/Mobile"]
+            ]
+        },
+        sms: {
+            title: "SMS Broadcast & Alerts",
+            headers: ["Service", "SMS Keyword", "Shortcode"],
+            rows: [
+                ["Weather Alerts", "START ALERTS", "4422"],
+                ["Shelter Finder", "SHELTER + Zip", "8800"],
+                ["Status Check", "SAFE", "9911"]
+            ]
+        },
+        radio: {
+            title: "Radio Update Frequencies",
+            headers: ["Station", "Purpose", "Frequency"],
+            rows: [
+                ["NOAA Weather", "Continuous weather broadcasts", "162.400 MHz"],
+                ["Emergency Broadcast", "Government emergency alerts", "Local AM/FM"],
+                ["Amateur Radio", "Citizen rescue coordination", "146.520 MHz"]
+            ]
+        },
+        kit: {
+            title: "Emergency Supply Kit",
+            headers: ["Item Category", "Requirement", "Status"],
+            rows: [
+                ["Water", "1 Gallon per person/day (3 days)", "Mandatory"],
+                ["Food", "Non-perishable/Canned goods", "Mandatory"],
+                ["Lighting", "LED Flashlight + Spare Batteries", "Essential"],
+                ["Tools", "Multi-tool & Manual Can Opener", "Essential"]
+            ]
+        },
+        firstaid: {
+            title: "First Aid Essentials",
+            headers: ["Supply", "Utility", "Quantity"],
+            rows: [
+                ["Sterile Bandages", "Wound management", "Assorted sizes"],
+                ["Antiseptic Wipes", "Preventing infection", "Box of 20"],
+                ["N95 Masks", "Dust and debris protection", "5 Per Person"],
+                ["Personal Meds", "7-day supply of prescriptions", "Variable"]
+            ]
+        },
+        digital: {
+            title: "Digital Cloud Backup",
+            headers: ["Document", "Storage Method", "Security"],
+            rows: [
+                ["ID & Passports", "Encrypted Cloud (Google/iCloud)", "High"],
+                ["Insurance Policies", "Digital PDF + Offline USB", "Medium"],
+                ["Medical Records", "Scanned QR code on physical ID", "High"]
+            ]
+        },
+        cash: {
+            title: "Cash in Hand Management",
+            headers: ["Method", "Suggested Amount", "Priority"],
+            rows: [
+                ["Small Bills", "$50 - $100 in $1 & $5 bills", "High"],
+                ["Emergency Reserve", "Enough for 3 days of fuel/food", "Essential"],
+                ["Stored Format", "Waterproof pouch or container", "High"]
+            ]
+        }
+    };
+
+    function updateView(viewKey) {
+        const view = dataStore[viewKey];
+        if (!view) return;
+
+        document.getElementById('viewTitle').innerText = view.title;
+        
+        // Header Build
+        let headHTML = "<tr>";
+        view.headers.forEach(h => headHTML += `<th>${h}</th>`);
+        headHTML += "</tr>";
+        document.getElementById('tableHead').innerHTML = headHTML;
+
+        // Body Build
+        let bodyHTML = "";
+        view.rows.forEach(row => {
+            bodyHTML += "<tr>";
+            row.forEach(cell => {
+                let badgeClass = "";
+                if (cell === "Critical" || cell === "Mandatory") badgeClass = "badge badge-red";
+                else if (cell === "Essential" || cell === "High") badgeClass = "badge badge-blue";
+                else if (cell.includes("Active")) badgeClass = "badge badge-green";
+
+                if (badgeClass) {
+                    bodyHTML += `<td><span class="${badgeClass}">${cell}</span></td>`;
+                } else {
+                    bodyHTML += `<td>${cell}</td>`;
+                }
+            });
+            bodyHTML += "</tr>";
+        });
+        document.getElementById('tableBody').innerHTML = bodyHTML;
+
+        // Active State
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.innerText.toLowerCase().includes(view.title.toLowerCase().split(' ')[0])) {
+                item.classList.add('active');
+            }
+        });
+        
+        // Re-init icons for dynamic content
+        lucide.createIcons();
+    }
+
+    // Initialize clock and default view
+    setInterval(() => {
+        document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+    }, 1000);
+
+    updateView('general');
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
